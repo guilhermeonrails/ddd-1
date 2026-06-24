@@ -1,4 +1,4 @@
-# DDD na prática — MBA USP/Esalq
+# DDD — MBA USP/Esalq
 
 Material da aula de **Domain-Driven Design (DDD)** do MBA da **USP/Esalq**.
 
