@@ -1,0 +1,28 @@
+# docker-compose do REFERENCIAL — Modelagem Estratégica (Caps. 1 a 3)
+#
+# Código final dos projetos, para consultar e comparar.
+#
+# Uso rápido:
+#   docker compose build                        # constrói a imagem (uma vez)
+#   docker compose run --rm referencial         # abre um shell Python 3.14 dentro do container
+#
+# Rodar um script específico sem entrar no shell:
+#   docker compose run --rm referencial python projeto-1-linguagem-ubiqua/sem_ddd.py
+#   docker compose run --rm referencial python projeto-1-linguagem-ubiqua/linguagem_ubiqua-1.py
+#   docker compose run --rm referencial python projeto-1-linguagem-ubiqua/linguagem_ubiqua-2.py
+#   docker compose run --rm referencial python projeto-2-bounded-contexts/sem_ddd.py
+#   docker compose run --rm referencial python projeto-2-bounded-contexts/bounded_contexts.py
+
+services:
+  referencial:
+    build: .
+    image: ddd-referencial
+    container_name: ddd-referencial
+    working_dir: /referencial
+    # Monta a pasta referencial no container: editar no host reflete na hora
+    volumes:
+      - .:/referencial
+    # Permite shell interativo (docker compose run referencial)
+    stdin_open: true
+    tty: true
+    command: bash

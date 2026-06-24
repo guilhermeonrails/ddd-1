@@ -1,0 +1,28 @@
+# docker-compose da AULA — Modelagem Estratégica (Caps. 1 a 3)
+#
+# Pasta de construção ao vivo: partimos do sem_ddd.py e criamos a versão
+# com DDD durante a aula.
+#
+# Uso rápido:
+#   docker compose build                  # constrói a imagem (uma vez)
+#   docker compose run --rm aula          # abre um shell Python 3.14 dentro do container
+#
+# Rodar um script específico sem entrar no shell:
+#   docker compose run --rm aula python projeto-1-linguagem-ubiqua/sem_ddd.py
+#   docker compose run --rm aula python projeto-1-linguagem-ubiqua/linguagem_ubiqua.py   # criado em sala
+#   docker compose run --rm aula python projeto-2-bounded-contexts/sem_ddd.py
+#   docker compose run --rm aula python projeto-2-bounded-contexts/bounded_contexts.py   # criado em sala
+
+services:
+  aula:
+    build: .
+    image: ddd-aula
+    container_name: ddd-aula
+    working_dir: /aula
+    # Monta a pasta da aula no container: editar no host reflete na hora
+    volumes:
+      - .:/aula
+    # Permite shell interativo (docker compose run aula)
+    stdin_open: true
+    tty: true
+    command: bash
